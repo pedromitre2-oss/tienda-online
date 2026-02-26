@@ -1,0 +1,54 @@
+ <title>Tienda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<nav>
+    <div class="logo">la<span>.</span>tienda</div>
+    <div class="nav-right">
+        <input class="search-box" type="text" id="q" placeholder="🔍 buscar..." oninput="render()" />
+        <button class="btn btn-cart" onclick="openCart()">
+            🛒 carrito <span class="cart-count" id="cc">0</span>
+        </button>
+        <button class="btn btn-pay" id="btn-pay" onclick="openCart()" disabled>pagar</button>
+    </div>
+</nav>
+
+<div class="grid" id="grid"></div>
+
+<!-- Cart -->
+<div class="overlay" id="ov" onclick="openCart()"></div>
+<div class="drawer" id="drawer">
+    <div class="drawer-head">
+        <h2>🛒 carrito</h2>
+        <div style="display:flex;align-items:center;gap:10px">
+            <button style="background:none;border:none;font-size:0.8rem;color:#aaa;font-family:inherit;font-weight:700;cursor:pointer" onclick="clearCart()">vaciar</button>
+            <button class="btn-x" onclick="openCart()">✕</button>
+        </div>
+    </div>
+    <div class="drawer-items" id="ditems"></div>
+    <div class="drawer-foot">
+        <div class="total-row"><span>total</span><span id="dtotal">$0.00</span></div>
+        <button class="btn btn-pay" id="btn-pay2" style="width:100%;padding:12px" onclick="pay()" disabled>confirmar pedido ✓</button>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-bg" id="modal">
+    <div class="modal">
+        <div style="font-size:2.5rem;margin-bottom:10px">🎉</div>
+        <h2>¡pedido listo!</h2>
+        <p>gracias por tu compra</p>
+        <div class="modal-total" id="mt">$0.00</div>
+        <div class="modal-list" id="ml"></div>
+        <button class="btn btn-pay" style="width:100%;padding:12px" onclick="closeModal()">¡genial!</button>
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
